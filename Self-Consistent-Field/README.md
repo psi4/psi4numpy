@@ -16,6 +16,13 @@ Second-order SCF and Hessians:
 - `SOUHF.py`: A second-order UHF program. Uses the electronic Hessian to facilitate quadratic convergence.
 - `SOUHF_iterative.py`: A second-order iterative UHF program.
 
+Direct minimization:
+- `GDM_RHF.py`: A RHF program using Geometric Direct Minimization (GDM) -- a quasi-Newton
+  (L-BFGS) minimization of the HF energy over orbital rotations, with a strong-Wolfe line
+  search that guarantees the energy cannot increase between accepted steps. Needs more
+  iterations than DIIS on an easy case, but is a more robust fallback when DIIS struggles
+  (see `lbfgs.py`/`linesearch.py`).
+
 Helper programs:
 - `helper_HF.py`: A collection of helper classes and functions for Hartree-Fock.
 
@@ -51,6 +58,10 @@ Helper HF methods:
 
 - Second-Order Convergence Methods
     1. [[Helgaker:2000](https://books.google.com/books?id=lNVLBAAAQBAJ&source=gbs_navlinks_s)] T. Helgaker, P. Jorgensen, and J. Olsen, *Molecular Electronic Structure Theory.* John Wiley & Sons, Inc., 2000.
+
+- Geometric Direct Minimization (GDM)
+    1. [[Van Voorhis:2002](https://doi.org/10.1080/00268970210153698)] T. Van Voorhis and M. Head-Gordon, "A geometric approach to direct minimization," *Mol. Phys.* **100**, 1713 (2002)
+    2. [[Nocedal:2006](https://doi.org/10.1007/978-0-387-40065-5)] J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd ed. Springer, 2006. (L-BFGS two-loop recursion, Algorithm 7.4; strong Wolfe line search, Sec. 3.5)
 
 - Preconditioned Conjugate Gradient (PCG)
     1. [[Shewchuk:1994](http://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf)] J. R. Shewchuk, "An Introduction to the Conjugate Gradient Method Without the Agonizing Pain," web. (1994)
